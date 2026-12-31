@@ -7,7 +7,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Install Playwright Chromium & system dependencies
-RUN playwright install --with-deps chromium
+RUN apt-get update && apt-get install -y libatomic1 && rm -rf /var/lib/apt/lists/* && playwright install --with-deps chromium
 
 # Copy app files
 COPY . .
